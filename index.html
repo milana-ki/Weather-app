@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <div id="content">
+
+        <header class="header">
+            <h1 class="city-name">London</h1>
+
+            <form class="search-form">
+                <input
+                    type="search"
+                    id="city-search"
+                    placeholder="Search city..."
+                    aria-label="Search for a city"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="settings">
+                <div class="temperature-toggle">
+                    <button type="button" class="active">°C</button>
+                    <button type="button">°F</button>
+                </div>
+
+                <input type="checkbox" id="theme-toggle">
+                <label for="theme-toggle" class="theme-button">
+                    <span class="icon-sun"></span>
+                    <span class="icon-moon"></span>
+                </label>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Daily forecast -->
+            <section class="forecast">
+                <h2>7-day forecast</h2>
+
+                <div class="forecast-list">
+
+                    <button type="button" class="day-card active" aria-pressed="true">
+                        <span class="day-name">Today</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">12°</span>
+                        <span class="temperature-min">6°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Thu</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">14°</span>
+                        <span class="temperature-min">8°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Fri</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">11°</span>
+                        <span class="temperature-min">5°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Sat</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">10°</span>
+                        <span class="temperature-min">4°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Sun</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">13°</span>
+                        <span class="temperature-min">7°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Mon</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">15°</span>
+                        <span class="temperature-min">9°</span>
+                    </button>
+
+                    <button type="button" class="day-card" aria-pressed="false">
+                        <span class="day-name">Tue</span>
+                        <img class="day-weather-icon" src="images/clouds-4487039.png" alt="Cloudy">
+                        <span class="temperature">12°</span>
+                        <span class="temperature-min">6°</span>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- Selected day details -->
+            <section class="selected-day">
+                <h2 class="selected-day-title">Today's weather</h2>
+
+                <!-- Main weather information -->
+                <div class="current-weather">
+
+                    <div class="current-weather-main">
+
+                        <div class="current-weather-today">
+
+                            <p class="current-time">Wednesday, 12:03</p>
+
+                            <div class="current-temperature">
+                                <span class="temperature current-temperature-value">12°</span>
+                                <img class="current-weather-icon" src="images/cloudy.png" alt="Cloudy">
+                            </div>
+
+                            <h3 class="weather-description">Overcast</h3>
+
+                            <p class="feels-like">Feels like 10°C</p>
+
+                            <p class="temperature-range">
+                                Maximum: 14°C · Minimum: 6°C
+                            </p>
+
+                        </div>
+
+                        <div class="forecast-periods">
+
+                            <div class="period-card">
+                                <p class="period-label">Min temperature</p>
+
+                                <div class="period-temperature">
+                                    <span class="temperature period-temperature-value">-2°</span>
+                                    <img class="period-weather-icon" src="images/cloudy.png" alt="Cloudy">
+                                </div>
+
+                                <h3 class="period-description">Overcast</h3>
+                            </div>
+
+                            <div class="period-card">
+                                <p class="period-label">Max temperature</p>
+
+                                <div class="period-temperature">
+                                    <span class="temperature period-temperature-value">12°</span>
+                                    <img class="period-weather-icon" src="images/cloudy.png" alt="Cloudy">
+                                </div>
+
+                                <h3 class="period-description">Overcast</h3>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="current-weather-info">
+
+                        <div class="weather-info-item">
+                            <span>Wind</span>
+                            <span class="wind-value">12 km/h NW</span>
+                        </div>
+
+                        <div class="weather-info-item">
+                            <span>Humidity</span>
+                            <span class="humidity-value">65%</span>
+                        </div>
+
+                        <div class="weather-info-item">
+                            <span>Pressure</span>
+                            <span class="pressure-value">1018 hPa</span>
+                        </div>
+
+                        <div class="weather-info-item">
+                            <span>Visibility</span>
+                            <span class="visibility-value">10 km</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Hourly forecast -->
+                <section class="hourly-forecast">
+                    <h3>Hourly forecast</h3>
+
+                    <div class="hourly-list">
+
+                        
+
+                    </div>
+                </section>
+
+                <!-- Additional weather details -->
+                <section class="weather-details">
+                    <h3>Weather details</h3>
+
+                    <div class="details-grid">
+
+                    <div class="detail-card">
+                        <span>UV index</span>
+                        <span class="uv-index-value">3 · Moderate</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>Wind gust</span>
+                        <span class="wind-gust-value">18 km/h</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>Precipitation</span>
+                        <span class="precipitation-value">10%</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>Dew point</span>
+                        <span class="dew-point-value">5°C</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>Cloud cover</span>
+                        <span class="cloud-cover-value">75%</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>Sunrise</span>
+                        <span class="sunrise-value">07:12</span>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>Weather App</p>
+        </footer>
+
+    </div>
+</body>
+</html>

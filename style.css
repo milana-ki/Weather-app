@@ -1,0 +1,569 @@
+/* =========================
+   1. RESET & VARIABLES
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #eef3f8;
+    --card-color: #ffffff;
+    --secondary-color: #f4f7fb;
+    --text-color: #27364b;
+    --muted-color: #8492a6;
+    --accent-color: #7b9fd1;
+    --accent-light: #e5eef9;
+    --border-color: #e5ebf2;
+
+    --shadow: 0 5px 20px rgba(40, 60, 90, 0.06);
+    --radius: 18px;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================
+   2. DARK THEME
+========================= */
+
+body:has(#theme-toggle:checked) {
+    --bg-color: #171e2b;
+    --card-color: #222d3d;
+    --secondary-color: #2b3749;
+    --text-color: #edf2fa;
+    --muted-color: #9baac0;
+    --accent-color: #91b8eb;
+    --accent-light: #34445c;
+    --border-color: #354257;
+
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   3. MAIN LAYOUT
+========================= */
+
+#content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+section {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+section h2,
+section h3 {
+    margin-bottom: 20px;
+}
+
+/* =========================
+   4. HEADER
+========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.city-name {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.search-form {
+    display: flex;
+    flex: 1;
+    max-width: 400px;
+    gap: 8px;
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+    background-color: var(--card-color);
+    color: var(--text-color);
+}
+
+.search-form input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-form button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.search-form button:hover {
+    opacity: 0.85;
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.temperature-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background-color: var(--secondary-color);
+}
+
+.temperature-toggle button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted-color);
+}
+
+.temperature-toggle button.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* Theme toggle */
+
+#theme-toggle {
+    display: none;
+}
+
+.theme-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.icon-sun::before {
+    content: "☀";
+}
+
+.icon-moon::before {
+    content: "☾";
+}
+
+body:has(#theme-toggle:checked) .icon-sun {
+    display: none;
+}
+
+body:not(:has(#theme-toggle:checked)) .icon-moon {
+    display: none;
+}
+
+/* =========================
+   5. DAILY FORECAST
+========================= */
+
+.forecast h2,
+.selected-day > h2 {
+    font-size: 20px;
+}
+
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.day-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    transition: 0.2s;
+}
+.day-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-color);
+}
+
+.day-card.active {
+    background-color: var(--accent-light);
+    border: 2px solid var(--accent-color);
+}
+
+.day-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.day-card img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.temperature {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.temperature-min {
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+/* =========================
+   6. SELECTED DAY
+========================= */
+
+.selected-day {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.selected-day > h2 {
+    margin-bottom: 0;
+}
+
+/* Current weather */
+
+.current-weather {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.current-weather-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+.forecast-periods{
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+}
+
+.period-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 12px;
+    border-radius: 14px;
+    background-color: var(--secondary-color);
+}
+
+.period-label{
+    font-size: 14px;
+    font-weight: 600px;
+    color: var(--muted-color);
+}
+
+
+.period-description{
+    text-align: center;
+}
+
+.current-time {
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+.current-temperature, .period-temperature {
+    display: flex;
+    align-items: center;
+}
+
+.current-temperature .temperature, .period-temperature .temperature {
+    font-size: 64px;
+    font-weight: 700;
+}
+
+.current-temperature img, .period-temperature img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.weather-description, .period-description {
+    font-size: 20px;
+}
+
+.feels-like,
+.temperature-range {
+    font-size: 14px;
+    color: var(--muted-color);
+}
+
+/* Current weather information */
+
+.current-weather-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.weather-info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+}
+
+.weather-info-item span:first-child {
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.weather-info-item span:last-child {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* =========================
+   7. HOURLY FORECAST
+========================= */
+
+.hourly-forecast h3,
+.weather-details h3 {
+    font-size: 17px;
+}
+
+.hourly-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.hour-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 85px;
+    padding: 16px 10px;
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+}
+
+.hour-card span:first-child {
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.hour-card img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.hour-card span:last-child {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* =========================
+   8. WEATHER DETAILS
+========================= */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: var(--secondary-color);
+}
+
+.detail-card span:first-child {
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.detail-card span:last-child {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* =========================
+   9. FOOTER
+========================= */
+
+.footer {
+    margin-top: 30px;
+    padding: 15px;
+    text-align: center;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 16px;
+    }
+
+    .header {
+        gap: 15px;
+    }
+
+    .city-name {
+        font-size: 24px;
+    }
+
+    .search-form {
+        order: 3;
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .forecast-list {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .day-card {
+        flex: 0 0 90px;
+    }
+
+    .current-weather {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    main {
+        gap: 20px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .current-temperature .temperature {
+        font-size: 52px;
+    }
+
+    .current-temperature img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .current-weather-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .weather-info-item {
+        padding: 12px;
+    }
+
+    .weather-info-item span:last-child {
+        font-size: 14px;
+    }
+
+    .details-grid {
+        gap: 10px;
+    }
+
+    .detail-card {
+        padding: 14px;
+    }
+
+    .detail-card span:last-child {
+        font-size: 15px;
+    }
+
+    .period-card{
+        padding: 16px 8px;
+        gap: 10px;
+    }
+
+    .period-temperature .temperature{
+        font-size: 32px;
+    }
+
+    .period-temperature img{
+        width: 50px;
+        height: 50px;
+    }
+}

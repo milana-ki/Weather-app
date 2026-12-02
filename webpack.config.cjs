@@ -1,10 +1,12 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
+const Dotenv=require("dotenv-webpack");
+const CopyWebpackPlugin=require("copy-webpack-plugin");
 
 module.exports = {
     mode: "development",
 
-    entry: "./index.js",
+    entry: "./src/index.js",
 
     output: {
         filename: "main.js",
@@ -15,6 +17,12 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: "./index.html",
+        }),
+        new Dotenv(),
+        new CopyWebpackPlugin({
+            patterns: [
+                { from: "images", to: "images" },
+            ],
         }),
     ],
 
