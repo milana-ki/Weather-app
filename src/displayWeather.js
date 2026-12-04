@@ -17,6 +17,7 @@ const weatherDescriptions = {
 
 function displayWeeklyForecast(data){
     const forecastList=document.querySelector('.forecast-list');
+    forecastList.innerHTML='';
 
     for(let i=0; i<7; i++){
         const dayCard=document.createElement('button');
