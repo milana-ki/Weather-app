@@ -1,26 +1,61 @@
-function displayWeeklyForecast(data){
-    const dayCards=document.querySelectorAll('.day-card');
-    const dayNames=document.querySelectorAll('.day-name');
+const weatherDescriptions = {
+    "clear-day": "Clear sky",
+    "clear-night": "Clear sky",
+    "partly-cloudy-day": "Partly cloudy",
+    "partly-cloudy-night": "Partly cloudy",
+    "cloudy": "Cloudy",
+    "rain": "Rain",
+    "showers-day": "Showers",
+    "showers-night": "Showers",
+    "snow": "Snow",
+    "fog": "Fog",
+    "wind": "Windy",
+    "thunder-rain": "Thunderstorms",
+    "thunder-showers-day": "Thunderstorms",
+    "thunder-showers-night": "Thunderstorms"
+};
 
-    for(let i=0; i<dayCards.length; i++){
+function displayWeeklyForecast(data){
+    const forecastList=document.querySelector('.forecast-list');
+
+    for(let i=0; i<7; i++){
+        const dayCard=document.createElement('button');
+        dayCard.classList.add('day-card');
+        dayCard.type='button';
+
+        const dayName=document.createElement('span');
+        dayName.classList.add('day-name');
+
+        const dayWeatherIcon=document.createElement('img');
+        dayWeatherIcon.classList.add('day-weather-icon');
+
+        const temperatureMax=document.createElement('span');
+        temperatureMax.classList.add('temperature-max');
+
+        const temperatureMin=document.createElement('span');
+        temperatureMin.classList.add('temperature-min');
+
         const day=data.days[i];
-        const card=dayCards[i];
+
         const date=new Date(day.datetime);
         const dName=date.toLocaleDateString("en-US",{weekday: "short"});
 
-        const dayName=card.querySelector('.day-name');
-        const icon=card.querySelector('.day-weather-icon');
-        const temperatureMax=card.querySelector('.temperature');
-        const temperatureMin=card.querySelector('.temperature-min');
-
-        if(card==dayCards[0]){
+        if(i==0){
+            dayCard.classList.add('active');
+            dayCard.setAttribute('aria-pressed',i===0);
             dayName.textContent='Today';
         }else{
             dayName.textContent=dName;
         }
-        icon.src=`/images/${day.icon}.png`;
+        dayWeatherIcon.src=`/images/${day.icon}.png`;
         temperatureMax.textContent=`${Math.round(day.tempmax)}°`;
         temperatureMin.textContent=`${Math.round(day.tempmin)}°`;
+
+        dayCard.appendChild(dayName);
+        dayCard.appendChild(dayWeatherIcon);
+        dayCard.appendChild(temperatureMax);
+        dayCard.appendChild(temperatureMin);
+        forecastList.appendChild(dayCard);
     }
 }
 
@@ -128,13 +163,12 @@ function displaySelectedDay(data,dayIndex=0){
 
         minTemperature.textContent=`${Math.round(day.tempmin)}°`;
         minTemperatureIcon.src=`../images/${minHour.icon}.png`;
-        minPeriodDescription.textContent=minHour.conditions;
+        minPeriodDescription.textContent=weatherDescriptions[minHour.icon] || "Unknown";
 
         maxTemperature.textContent=`${Math.round(day.tempmax)}°`;
         maxTemperatureIcon.src=`../images/${maxHour.icon}.png`;
-        maxPeriodDescription.textContent=maxHour.conditions;
+        maxPeriodDescription.textContent=weatherDescriptions[maxHour.icon] || "Unknown";
 
-        
 
         wind.textContent=`${Math.round(day.windspeed)} km/h`;
         humidity.textContent=`${Math.round(day.humidity)}%`;

@@ -248,7 +248,7 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
     object-fit: contain;
 }
 
-.temperature {
+.temperature-max {
     font-size: 20px;
     font-weight: 700;
 }
