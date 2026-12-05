@@ -5,11 +5,44 @@ import { displayWeather } from "./displayWeather.js";
 const searchForm = document.querySelector('.search-form');
 const citySearch = document.querySelector('#city-search');
 const cityName = document.querySelector('.city-name');
+const searchError=document.querySelector('.search-error');
+
+function showSearchError(message){
+    searchError.textContent=message;
+    citySearch.classList.add('error');
+}
+
+function clearSearchError(){
+    searchError.textContent='';
+    citySearch.classList.remove('error');
+}
 
 searchForm.addEventListener('submit', async (event)=>{
     event.preventDefault();
     const city = citySearch.value.trim();
-    cityName.textContent = city;
-    const data = await getWeather(city);
-    displayWeather(data);
+
+    clearSearchError()
+
+    if(!city){
+        showSearchError('Please enter a city name.');
+        return;
+    }
+
+    try{
+        const data = await getWeather(city);
+        displayWeather(data);
+        cityName.textContent = data.resolvedAddress;
+    }catch(error){
+        
+        if(error.message==='City not found'){
+            showSearchError('City not found. Please check the spelling.');
+        }else{
+            showSearchError('Unable to load weather. Please check your internet connection.');
+        }
+    }
+
+});
+
+citySearch.addEventListener('input',()=>{
+    clearSearchError();
 })

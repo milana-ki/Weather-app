@@ -191,7 +191,7 @@ function displayHourlyForecast(data, dayIndex=0){
         const now=new Date();
         const currentHour=Number(
             new Intl.DateTimeFormat('en-Us',{
-                timeZone: data.timeZone,
+                timeZone: data.timezone,
                 hour: '2-digit',
                 hourCycle: 'h23'
             }).format(now)

@@ -104,11 +104,26 @@ section h3 {
     font-weight: 700;
 }
 
+.search-container{
+    flex:1;
+    max-width: 400px;
+}
+
 .search-form {
     display: flex;
     flex: 1;
     max-width: 400px;
     gap: 8px;
+}
+
+#city-search.error{
+    border: 1px solid #e05252;
+}
+
+.search-error{
+    color: #e05252;
+    font-size: 13px;
+    margin: 5px 0 0;
 }
 
 .search-form input {
