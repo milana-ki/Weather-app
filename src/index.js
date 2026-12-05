@@ -7,6 +7,8 @@ const citySearch = document.querySelector('#city-search');
 const cityName = document.querySelector('.city-name');
 const searchError=document.querySelector('.search-error');
 
+const loadingScreen=document.querySelector('.loading-screen');
+
 function showSearchError(message){
     searchError.textContent=message;
     citySearch.classList.add('error');
@@ -15,6 +17,14 @@ function showSearchError(message){
 function clearSearchError(){
     searchError.textContent='';
     citySearch.classList.remove('error');
+}
+
+function showLoading(){
+    loadingScreen.hidden=false;
+}
+
+function hideLoading(){
+    loadingScreen.hidden=true;
 }
 
 searchForm.addEventListener('submit', async (event)=>{
@@ -29,16 +39,19 @@ searchForm.addEventListener('submit', async (event)=>{
     }
 
     try{
+        showLoading();
         const data = await getWeather(city);
         displayWeather(data);
         cityName.textContent = data.resolvedAddress;
     }catch(error){
-        
+
         if(error.message==='City not found'){
             showSearchError('City not found. Please check the spelling.');
         }else{
             showSearchError('Unable to load weather. Please check your internet connection.');
         }
+    } finally{
+        hideLoading();
     }
 
 });
