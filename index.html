@@ -13,14 +13,18 @@
 
             <div class="search-container">
                 <form class="search-form">
-                <input
-                    type="search"
-                    id="city-search"
-                    placeholder="Search city..."
-                    aria-label="Search for a city"
-                >
-                <button type="submit">Search</button>
+                    <input
+                        type="search"
+                        id="city-search"
+                        placeholder="Search city..."
+                        aria-label="Search for a city"
+                        autocomplete="off"
+                    >
+                    <button type="submit">Search</button>
                 </form>
+
+                <ul class="suggestions-list"></ul>
+
                 <p class="search-error"></p>
             </div>
 
