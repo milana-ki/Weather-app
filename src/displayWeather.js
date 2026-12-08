@@ -1,3 +1,8 @@
+export function setTemperatureUnit(unit){
+    currentUnit=unit;
+    renderWeather();
+}
+
 const weatherDescriptions = {
     "clear-day": "Clear sky",
     "clear-night": "Clear sky",
@@ -14,6 +19,26 @@ const weatherDescriptions = {
     "thunder-showers-day": "Thunderstorms",
     "thunder-showers-night": "Thunderstorms"
 };
+
+let currentUnit = 'C';
+let currentWeatherData = null;
+let currentDayIndex=0;
+
+function convertTemperature(value){
+    if(currentUnit==='F'){
+        return Math.round(value*9/5+32);
+    }
+    return Math.round(value);
+}
+
+function renderWeather(){
+    if(!currentWeatherData) return;
+
+    updateWeeklyForecastTemperatures(currentWeatherData,currentDayIndex);
+    displaySelectedDay(currentWeatherData,currentDayIndex);
+    displayHourlyForecast(currentWeatherData,currentDayIndex);
+    displayWeatherDetails(currentWeatherData,currentDayIndex);
+}
 
 function displayWeeklyForecast(data){
     const forecastList=document.querySelector('.forecast-list');
@@ -49,8 +74,8 @@ function displayWeeklyForecast(data){
             dayName.textContent=dName;
         }
         dayWeatherIcon.src=`/images/${day.icon}.png`;
-        temperatureMax.textContent=`${Math.round(day.tempmax)}°`;
-        temperatureMin.textContent=`${Math.round(day.tempmin)}°`;
+        temperatureMax.textContent=`${convertTemperature(day.tempmax)}°`;
+        temperatureMin.textContent=`${convertTemperature(day.tempmin)}°`;
 
         dayCard.appendChild(dayName);
         dayCard.appendChild(dayWeatherIcon);
@@ -58,6 +83,17 @@ function displayWeeklyForecast(data){
         dayCard.appendChild(temperatureMin);
         forecastList.appendChild(dayCard);
     }
+}
+
+function updateWeeklyForecastTemperatures(data) {
+    const dayCards = document.querySelectorAll('.day-card');
+
+    dayCards.forEach((card, index) => {
+        const day = data.days[index];
+
+        card.querySelector('.temperature-max').textContent = `${convertTemperature(day.tempmax)}°`;
+        card.querySelector('.temperature-min').textContent = `${convertTemperature(day.tempmin)}°`;
+    });
 }
 
 function setupDayCardListeners(data){
@@ -68,6 +104,7 @@ function setupDayCardListeners(data){
                 dayCard.classList.remove('active');
                 dayCard.setAttribute("aria-pressed","false");
             });
+            currentDayIndex=index;
             card.classList.add("active");
             card.setAttribute("aria-pressed","true");
             displaySelectedDay(data,index);
@@ -112,20 +149,20 @@ function displaySelectedDay(data,dayIndex=0){
         currentTime.textContent =`${dayName} · ${time}`;
 
         const currentTemperature=document.querySelector('.current-temperature-value');
-        currentTemperature.textContent=`${Math.round(data.currentConditions.temp)}°`;
+        currentTemperature.textContent=`${convertTemperature(data.currentConditions.temp)}°`;
 
         const weatherDescription=document.querySelector('.weather-description');
         weatherDescription.textContent=data.currentConditions.conditions;
 
         const feelsLike=document.querySelector('.feels-like');
-        feelsLike.textContent=`Feels like ${Math.round(data.currentConditions.feelslike)}°C`;
+        feelsLike.textContent=`Feels like ${convertTemperature(data.currentConditions.feelslike)}°`;
 
         const currentWeatherIcon=document.querySelector('.current-weather-icon');
         const iconName=data.currentConditions.icon;
         currentWeatherIcon.src=`../images/${iconName}.png`;
 
         const temperatureRange=document.querySelector('.temperature-range');
-        temperatureRange.textContent=`Maximum: ${Math.round(data.days[0].tempmax)}°C · Minimum: ${Math.round(data.days[0].tempmin)}°C`;
+        temperatureRange.textContent=`Maximum: ${convertTemperature(data.days[0].tempmax)}° · Minimum: ${convertTemperature(data.days[0].tempmin)}°`;
 
 
         wind.textContent=`${Math.round(data.currentConditions.windspeed)} km/h`;
@@ -162,11 +199,11 @@ function displaySelectedDay(data,dayIndex=0){
             return max;
         })
 
-        minTemperature.textContent=`${Math.round(day.tempmin)}°`;
+        minTemperature.textContent=`${convertTemperature(day.tempmin)}°`;
         minTemperatureIcon.src=`../images/${minHour.icon}.png`;
         minPeriodDescription.textContent=weatherDescriptions[minHour.icon] || "Unknown";
 
-        maxTemperature.textContent=`${Math.round(day.tempmax)}°`;
+        maxTemperature.textContent=`${convertTemperature(day.tempmax)}°`;
         maxTemperatureIcon.src=`../images/${maxHour.icon}.png`;
         maxPeriodDescription.textContent=weatherDescriptions[maxHour.icon] || "Unknown";
 
@@ -213,7 +250,7 @@ function displayHourlyForecast(data, dayIndex=0){
             icon.src=`../images/${next24Hours[i].icon}.png`;
 
             const temp=document.createElement('span');
-            temp.textContent=`${Math.round(next24Hours[i].temp)}°`;
+            temp.textContent=`${convertTemperature(next24Hours[i].temp)}°`;
 
             hourCard.appendChild(time);
             hourCard.appendChild(icon);
@@ -233,7 +270,7 @@ function displayHourlyForecast(data, dayIndex=0){
                 icon.src=`../images/${hours[i].icon}.png`;
 
                 const temp=document.createElement('span');
-                temp.textContent=`${Math.round(hours[i].temp)}°`;
+                temp.textContent=`${convertTemperature(hours[i].temp)}°`;
 
                 hourCard.appendChild(time);
                 hourCard.appendChild(icon);
@@ -256,19 +293,19 @@ function displayWeatherDetails(data, dayIndex=0){
     uvIndexValue.textContent=`${day.uvindex}`;
     windGustValue.textContent=`${Math.round(day.windgust)} km/h`;
     precipitationValue.textContent=`${day.precipprob}%`;
-    dewPointValue.textContent=`${Math.round(day.dew)}°C`;
+    dewPointValue.textContent=`${convertTemperature(day.dew)}°`;
     cloudCoverValue.textContent=`${Math.round(day.cloudcover)}%`;
     sunriseValue.textContent=day.sunrise.slice(0,5);
 }
 
 function displayWeather(data){
 
-    displayWeeklyForecast(data);
-    setupDayCardListeners(data)
-    displaySelectedDay(data);
-    displayHourlyForecast(data);
-    displayWeatherDetails(data);
+    currentWeatherData= data;
+    currentDayIndex=0;
 
+    displayWeeklyForecast(data);
+    setupDayCardListeners(data);
+    renderWeather();
 }
 
 export {displayWeather};

@@ -1,14 +1,27 @@
 import "../style.css";
 import { getWeather, searchCities } from "./weatherService.js";
-import { displayWeather } from "./displayWeather.js";
+import { displayWeather, setTemperatureUnit } from "./displayWeather.js";
 
 // DOM elements
+const temperatureButtons = document.querySelectorAll('.temperature-toggle button');
 const searchForm = document.querySelector('.search-form');
 const citySearch = document.querySelector('#city-search');
 const cityName = document.querySelector('.city-name');
 const searchError = document.querySelector('.search-error');
 const suggestionsList = document.querySelector('.suggestions-list');
 const loadingScreen = document.querySelector('.loading-screen');
+
+temperatureButtons.forEach(button=>{
+    button.addEventListener('click',()=>{
+        temperatureButtons.forEach(button=>{
+            button.classList.remove('active');
+        });
+        button.classList.add('active');
+
+        const unit=button.textContent==='°F' ? 'F' : 'C';
+        setTemperatureUnit(unit);
+    })
+})
 
 // Search timer
 let searchTimeout;
