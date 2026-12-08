@@ -75,10 +75,10 @@ main {
 }
 
 section {
+    padding: 25px;
     background-color: var(--card-color);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
-    padding: 25px;
     box-shadow: var(--shadow);
 }
 
@@ -88,7 +88,144 @@ section h3 {
 }
 
 /* =========================
-   4. HEADER
+   4. START SCREEN
+========================= */
+
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 560px;
+    min-height: 350px;
+    margin: 10vh auto 0;
+    padding: 45px 35px;
+
+    text-align: center;
+}
+
+.start-screen[hidden]{
+    display:none;
+}
+
+.start-screen h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+}
+
+.start-screen > p {
+    color: var(--muted-color);
+    font-size: 16px;
+}
+
+.start-screen .search-container {
+    width: 100%;
+    max-width: 380px;
+    margin-top: 12px;
+    flex:none;
+}
+
+.start-screen .search-form {
+    display: flex;
+    gap: 8px;
+}
+
+/* =========================
+   5. SEARCH
+========================= */
+
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-width: 400px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    outline: none;
+
+    background-color: var(--card-color);
+    color: var(--text-color);
+
+    transition: border-color 0.2s;
+}
+
+.search-form input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-form input.error {
+    border-color: #e05252;
+}
+
+.search-form button {
+    flex-shrink: 0;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: var(--accent-color);
+    color: white;
+
+    transition: opacity 0.2s;
+}
+
+.search-form button:hover {
+    opacity: 0.85;
+}
+
+.suggestions-list {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 10;
+
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+
+    list-style: none;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.suggestions-list li {
+    padding: 11px 15px;
+    color: var(--text-color);
+    cursor: pointer;
+    text-align: left;
+}
+
+.suggestions-list li:hover {
+    background-color: var(--secondary-color);
+}
+
+.search-error {
+    margin-top: 6px;
+    color: #e05252;
+    font-size: 13px;
+}
+
+/* =========================
+   6. HEADER & SETTINGS
 ========================= */
 
 .header {
@@ -98,90 +235,14 @@ section h3 {
     gap: 20px;
     flex-wrap: wrap;
 }
-
 .city-name {
+    flex: 1;
+    min-width: 0;
     font-size: 28px;
     font-weight: 700;
-    width: 400px;
-    min-width: 400px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-.search-container{
-    flex:1;
-    max-width: 400px;
-    position: relative;
-}
-
-.search-form {
-    display: flex;
-    flex: 1;
-    max-width: 400px;
-    gap: 8px;
-}
-
-.suggestions-list{
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    z-index: 10;
-}
-
-.suggestions-list li{
-    padding: 10px 15px;
-    cursor: pointer;
-    color: var(--text-color);
-}
-
-.suggestions-list li:hover{
-    background-color: var(--border-color);
-}
-
-#city-search.error{
-    border: 1px solid #e05252;
-}
-
-.search-error{
-    color: #e05252;
-    font-size: 13px;
-    margin: 5px 0 0;
-}
-
-.search-form input {
-    width: 100%;
-    min-width: 0;
-    padding: 12px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    outline: none;
-    background-color: var(--card-color);
-    color: var(--text-color);
-}
-
-.search-form input:focus {
-    border-color: var(--accent-color);
-}
-
-.search-form button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 12px;
-    background-color: var(--accent-color);
-    color: white;
-    transition: opacity 0.2s;
-}
-
-.search-form button:hover {
-    opacity: 0.85;
 }
 
 .settings {
@@ -221,15 +282,17 @@ section h3 {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 42px;
     height: 42px;
+
     border-radius: 50%;
     background-color: var(--secondary-color);
     cursor: pointer;
 }
 
 .icon-sun::before {
-    content: "☀";
+    content: "☀️";
 }
 
 .icon-moon::before {
@@ -245,7 +308,7 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
 }
 
 /* =========================
-   5. DAILY FORECAST
+   7. DAILY FORECAST
 ========================= */
 
 .forecast h2,
@@ -264,14 +327,19 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
     flex-direction: column;
     align-items: center;
     gap: 12px;
+
     min-width: 0;
     padding: 16px 8px;
+
     border: 1px solid var(--border-color);
     border-radius: 14px;
+
     background-color: var(--secondary-color);
     color: var(--text-color);
-    transition: 0.2s;
+
+    transition: transform 0.2s, border-color 0.2s;
 }
+
 .day-card:hover {
     transform: translateY(-3px);
     border-color: var(--accent-color);
@@ -299,12 +367,12 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
 }
 
 .temperature-min {
-    font-size: 14px;
     color: var(--muted-color);
+    font-size: 14px;
 }
 
 /* =========================
-   6. SELECTED DAY
+   8. SELECTED DAY
 ========================= */
 
 .selected-day {
@@ -333,69 +401,72 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
     gap: 10px;
 }
 
-
-
-.forecast-periods{
-    display: none;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-
-}
-
-.period-card{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 20px 12px;
-    border-radius: 14px;
-    background-color: var(--secondary-color);
-}
-
-.period-label{
-    font-size: 14px;
-    font-weight: 600px;
-    color: var(--muted-color);
-}
-
-
-.period-description{
-    text-align: center;
-}
-
 .current-time {
-    font-size: 14px;
     color: var(--muted-color);
+    font-size: 14px;
 }
 
-.current-temperature, .period-temperature {
+.current-temperature,
+.period-temperature {
     display: flex;
     align-items: center;
 }
 
-.current-temperature .temperature, .period-temperature .temperature {
+.current-temperature .temperature,
+.period-temperature .temperature {
     font-size: 64px;
     font-weight: 700;
 }
 
-.current-temperature img, .period-temperature img {
+.current-temperature img,
+.period-temperature img {
     width: 90px;
     height: 90px;
     object-fit: contain;
 }
 
-.weather-description, .period-description {
+.weather-description,
+.period-description {
     font-size: 20px;
 }
 
 .feels-like,
 .temperature-range {
-    font-size: 14px;
     color: var(--muted-color);
+    font-size: 14px;
 }
 
-/* Current weather information */
+/* Min and max periods */
+
+.forecast-periods {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.period-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 20px 12px;
+    border-radius: 14px;
+    background-color: var(--secondary-color);
+}
+
+.period-label {
+    color: var(--muted-color);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.period-description {
+    text-align: center;
+}
+
+/* Weather information */
 
 .current-weather-info {
     display: grid;
@@ -408,14 +479,15 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
     flex-direction: column;
     justify-content: center;
     gap: 8px;
+
     padding: 16px;
     border-radius: 12px;
     background-color: var(--secondary-color);
 }
-
-.weather-info-item span:first-child {
-    font-size: 13px;
+.weather-info-item span:first-child,
+.detail-card span:first-child {
     color: var(--muted-color);
+    font-size: 13px;
 }
 
 .weather-info-item span:last-child {
@@ -424,7 +496,7 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
 }
 
 /* =========================
-   7. HOURLY FORECAST
+   9. HOURLY FORECAST
 ========================= */
 
 .hourly-forecast h3,
@@ -441,20 +513,22 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
 
 .hour-card {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    flex: 1;
+
     min-width: 85px;
     padding: 16px 10px;
+
     border-radius: 12px;
     background-color: var(--secondary-color);
 }
 
 .hour-card span:first-child {
-    font-size: 13px;
     color: var(--muted-color);
+    font-size: 13px;
 }
 
 .hour-card img {
@@ -469,7 +543,7 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
 }
 
 /* =========================
-   8. WEATHER DETAILS
+   10. WEATHER DETAILS
 ========================= */
 
 .details-grid {
@@ -487,40 +561,37 @@ body:not(:has(#theme-toggle:checked)) .icon-moon {
     background-color: var(--secondary-color);
 }
 
-.detail-card span:first-child {
-    font-size: 13px;
-    color: var(--muted-color);
-}
-
 .detail-card span:last-child {
     font-size: 17px;
     font-weight: 600;
 }
 
 /* =========================
-   9. LOADING SCREEN
+   11. LOADING SCREEN
 ========================= */
 
-.loading-screen{
+.loading-screen {
     position: fixed;
     inset: 0;
+    z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background-color: rgba(238, 243, 248, 0.7);
     backdrop-filter: blur(3px);
-    z-index: 1000;
 }
 
-body:has(#theme-toggle:checked) .loading-screen{
+body:has(#theme-toggle:checked) .loading-screen {
     background-color: rgba(15, 21, 32, 0.7);
 }
 
-.loading-screen[hidden]{
+.loading-screen[hidden] {
     display: none;
 }
 
-.loading-content{
+.loading-content {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -528,54 +599,77 @@ body:has(#theme-toggle:checked) .loading-screen{
     color: var(--text-color);
 }
 
-.loading-spinner{
+.loading-spinner {
     width: 45px;
     height: 45px;
+
     border: 4px solid var(--border-color);
     border-top-color: var(--accent-color);
     border-radius: 50%;
+
     animation: spin 0.8s linear infinite;
 }
 
-@keyframes spin{
-    to{
+@keyframes spin {
+    to {
         transform: rotate(360deg);
     }
 }
 
 /* =========================
-   10. FOOTER
+   12. FOOTER
 ========================= */
 
 .footer {
     margin-top: 30px;
     padding: 15px;
-    text-align: center;
+
     color: var(--muted-color);
     font-size: 13px;
+    text-align: center;
 }
 
 /* =========================
-   11. RESPONSIVE DESIGN
+   13. RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 768px) {
     body {
-        padding: 25px 16px;
+        padding: 20px 14px;
     }
 
-    .header {
-        gap: 15px;
+        .header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 14px;
     }
 
     .city-name {
-        font-size: 24px;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto;
+        min-width: 0;
+        font-size: 22px;
     }
 
-    .search-form {
-        order: 3;
+    .settings {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .header .search-container {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
         max-width: none;
-        flex-basis: 100%;
+    }
+
+    .header .search-form button {
+        display: none;
     }
 
     .forecast-list {
@@ -597,17 +691,46 @@ body:has(#theme-toggle:checked) .loading-screen{
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
 @media (max-width: 480px) {
     body {
-        padding: 20px 12px;
+        padding: 16px 10px;
     }
 
     main {
-        gap: 20px;
+        gap: 16px;
+        margin-top: 16px;
     }
 
     section {
-        padding: 18px;
+        padding: 16px;
+    }
+
+    .start-screen {
+        min-height: 280px;
+        margin-top: 8vh;
+        padding: 30px 18px;
+    }
+
+    .start-screen h1 {
+        font-size: 30px;
+    }
+
+    .start-screen > p {
+        font-size: 14px;
+    }
+
+    .city-name {
+        font-size: 22px;
+    }
+
+    .temperature-toggle button {
+        padding: 7px 9px;
+    }
+
+    .theme-button {
+        width: 38px;
+        height: 38px;
     }
 
     .current-temperature .temperature {
@@ -620,7 +743,6 @@ body:has(#theme-toggle:checked) .loading-screen{
     }
 
     .current-weather-info {
-        grid-template-columns: 1fr 1fr;
         gap: 8px;
     }
 
@@ -637,23 +759,23 @@ body:has(#theme-toggle:checked) .loading-screen{
     }
 
     .detail-card {
-        padding: 14px;
+        padding: 12px;
     }
 
     .detail-card span:last-child {
         font-size: 15px;
     }
 
-    .period-card{
-        padding: 16px 8px;
+    .period-card {
         gap: 10px;
+        padding: 16px 8px;
     }
 
-    .period-temperature .temperature{
+    .period-temperature .temperature {
         font-size: 32px;
     }
 
-    .period-temperature img{
+    .period-temperature img {
         width: 50px;
         height: 50px;
     }

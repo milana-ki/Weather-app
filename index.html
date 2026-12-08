@@ -8,6 +8,28 @@
 <body>
     <div id="content">
 
+        <section class="start-screen">
+            <h1>Weather App</h1>
+            <p>Enter your city to see the weather</p>
+
+            <div class="search-container">
+                <form class="search-form">
+                    <input
+                        type="search"
+                        id="start-city-search"
+                        placeholder="Enter city..."
+                        autocomplete="off"
+                    >
+                    <button type="submit">Search</button>
+                </form>
+
+                <ul class="suggestions-list"></ul>
+                <p class="search-error"></p>
+            </div>
+        </section>
+
+        <div id="weather-screen" hidden>
+            
         <header class="header">
             <h1 class="city-name"></h1>
 
@@ -177,9 +199,16 @@
                         </div>
 
                     </div>
+                </section>
             </section>
 
         </main>
+
+        <footer class="footer">
+            <p>Weather App</p>
+            <a href="https://www.flaticon.com/free-icons/weather" title="weather icons">Weather icons created by kimnizuma - Flaticon</a>
+        </footer>
+        </div>
 
         <div class="loading-screen" hidden>
             <div class="loading-content">
@@ -187,11 +216,6 @@
                 <p>Loading weather...</p>
             </div>
         </div>
-
-        <footer class="footer">
-            <p>Weather App</p>
-            <a href="https://www.flaticon.com/free-icons/weather" title="weather icons">Weather icons created by kimnizuma - Flaticon</a>
-        </footer>
 
     </div>
 </body>
